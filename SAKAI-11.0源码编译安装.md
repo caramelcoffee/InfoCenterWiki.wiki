@@ -97,18 +97,24 @@ https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
 -DWITH_EMBEDDED_SERVER=1`
 
 `make`
+
 `make install`
 
 5.启动脚本，设置开机自启动
-cp /usr/local/mysql/support-files/mysql.server /etc/init.d/mysqld
-chmod +x /etc/init.d/mysqld
-chkconfig --add mysqld
-chkconfig mysqld on
+
+`cp /usr/local/mysql/support-files/mysql.server /etc/init.d/mysqld`
+
+`chmod +x /etc/init.d/mysqld`
+
+`chkconfig --add mysqld`
+
+`chkconfig mysqld on`
+
 6.配置mysql的/etc/my.cnf
-[client]
+`[client]
 port = 3306
 socket = /tmp/mysql.sock
-default-character-set = utf8mb4
+default-character-set = utf8mb4`
  
 [mysqld]
 port = 3306
