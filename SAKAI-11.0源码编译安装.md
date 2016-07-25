@@ -55,22 +55,22 @@ https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
     mvn -v
 
 ### 4.Mysql编译安装
-4.1 安装依赖包
+####4.1 安装依赖包
 
     yum -y install gcc gcc-c++ ncurses ncurses-devel cmake
 
-4.2 下载源码包
+####4.2 下载源码包
 
     cd /usr/local/source
     wget http://downloads.sourceforge.net/project/boost/boost/1.59.0/boost_1_59_0.tar.gz
     wget http://cdn.mysql.com/Downloads/MySQL-5.7/mysql-5.7.9.tar.gz
 
-4.3 生成mysql用户及用户组
+####4.3 生成mysql用户及用户组
 
     groupadd mysql
     useradd -r -g mysql mysql
 
-4.4 编译&安装
+####4.4 编译&安装
 
 `tar xzf boost_1_59_0.tar.gz`
 
@@ -100,7 +100,7 @@ https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
 
 `make install`
 
-5.启动脚本，设置开机自启动
+####4.5 启动脚本，设置开机自启动
 
 `cp /usr/local/mysql/support-files/mysql.server /etc/init.d/mysqld`
 
@@ -110,123 +110,127 @@ https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
 
 `chkconfig mysqld on`
 
-6.配置mysql的/etc/my.cnf
-`[client]
-port = 3306
-socket = /tmp/mysql.sock
-default-character-set = utf8mb4`
- 
-[mysqld]
-port = 3306
-socket = /tmp/mysql.sock
- 
-basedir = /usr/local/mysql
-datadir = /data/mysql
-pid-file = /data/mysql/mysql.pid
-user = mysql
-bind-address = 0.0.0.0
-server-id = 1
- 
-init-connect = 'SET NAMES utf8mb4'
-character-set-server = utf8mb4
- 
-#skip-name-resolve
-#skip-networking
-back_log = 300
- 
-max_connections = 1000
-max_connect_errors = 6000
-open_files_limit = 65535
-table_open_cache = 128
-max_allowed_packet = 4M
-binlog_cache_size = 1M
-max_heap_table_size = 8M
-tmp_table_size = 16M
- 
-read_buffer_size = 2M
-read_rnd_buffer_size = 8M
-sort_buffer_size = 8M
-join_buffer_size = 8M
-key_buffer_size = 4M
- 
-thread_cache_size = 8
- 
-query_cache_type = 1
-query_cache_size = 8M
-query_cache_limit = 2M
- 
-ft_min_word_len = 4
- 
-log_bin = mysql-bin
-binlog_format = mixed
-expire_logs_days = 30
- 
-log_error = /data/mysql/mysql-error.log
-slow_query_log = 1
-long_query_time = 1
-slow_query_log_file = /data/mysql/mysql-slow.log
- 
-performance_schema = 0
-explicit_defaults_for_timestamp
- 
-#lower_case_table_names = 1
- 
-skip-external-locking
- 
-default_storage_engine = InnoDB
-#default-storage-engine = MyISAM
-innodb_file_per_table = 1
-innodb_open_files = 500
-innodb_buffer_pool_size = 64M
-innodb_write_io_threads = 4
-innodb_read_io_threads = 4
-innodb_thread_concurrency = 0
-innodb_purge_threads = 1
-innodb_flush_log_at_trx_commit = 2
-innodb_log_buffer_size = 2M
-innodb_log_file_size = 32M
-innodb_log_files_in_group = 3
-innodb_max_dirty_pages_pct = 90
-innodb_lock_wait_timeout = 120
- 
-bulk_insert_buffer_size = 8M
-myisam_sort_buffer_size = 8M
-myisam_max_sort_file_size = 10G
-myisam_repair_threads = 1
- 
-interactive_timeout = 28800
-wait_timeout = 28800
- 
-[mysqldump]
-quick
-max_allowed_packet = 16M
- 
-[myisamchk]
-key_buffer_size = 8M
-sort_buffer_size = 8M
-read_buffer = 4M
-write_buffer = 4M
-7.初始化数据库
-/usr/local/mysql/bin/mysqld --initialize-insecure --user=mysql --basedir=/usr/local/mysql --datadir=/data/mysql
-8.启动数据库
-service mysqld start
-9.设置root密码
-/usr/local/mysql/bin/mysql -e "grant all privileges on *.* to root@'127.0.0.1' identified by \"password\" with grant option;"
-/usr/local/mysql/bin/mysql -e "grant all privileges on *.* to root@'localhost' identified by \"password\" with grant option;"
-10.开放防火墙端口
-firewall-cmd --zone=public --add-port=80/tcp --permanent #开放指定端口  
-firewall-cmd --zone=public --add-port=3306/tcp --permanent
-systemctl stop firewalld.service #重启防火墙 
-systemctl start firewalld.service  
-其他相关操作：
-如何设置远程登录MySQL?
+####4.6配置mysql的/etc/my.cnf
 
-grant all on yourdb.* to yourUsername@yourHost identified by "yourPassword" with grant option;
-flush privileges;
+    [client]
+    port = 3306
+    socket = /tmp/mysql.sock
+    default-character-set = utf8mb4
+ 
+    [mysqld]
+    port = 3306
+    socket = /tmp/mysql.sock
+    basedir = /usr/local/mysql
+    datadir = /data/mysql
+    pid-file = /data/mysql/mysql.pid
+    user = mysql
+    bind-address = 0.0.0.0
+    server-id = 1
+ 
+    init-connect = 'SET NAMES utf8mb4'
+   character-set-server = utf8mb4
+ 
+   #skip-name-resolve
+   #skip-networking
+   back_log = 300
+ 
+   max_connections = 1000
+   max_connect_errors = 6000
+   open_files_limit = 65535
+   table_open_cache = 128
+   max_allowed_packet = 4M
+   binlog_cache_size = 1M
+   max_heap_table_size = 8M
+   tmp_table_size = 16M
+ 
+   read_buffer_size = 2M
+   read_rnd_buffer_size = 8M
+   sort_buffer_size = 8M
+   join_buffer_size = 8M
+   key_buffer_size = 4M
+   thread_cache_size = 8
+   query_cache_type = 1
+   query_cache_size = 8M
+   query_cache_limit = 2M
+   ft_min_word_len = 4
+ 
+   log_bin = mysql-bin
+   binlog_format = mixed
+   expire_logs_days = 30
+ 
+   log_error = /data/mysql/mysql-error.log
+   slow_query_log = 1
+   long_query_time = 1
+   slow_query_log_file = /data/mysql/mysql-slow.log
+ 
+   performance_schema = 0
+   explicit_defaults_for_timestamp
+ 
+   #lower_case_table_names = 1
+ 
+   skip-external-locking
+ 
+   default_storage_engine = InnoDB
+   #default-storage-engine = MyISAM
+   innodb_file_per_table = 1
+   innodb_open_files = 500
+   innodb_buffer_pool_size = 64M
+   innodb_write_io_threads = 4
+   innodb_read_io_threads = 4
+   innodb_thread_concurrency = 0
+   innodb_purge_threads = 1
+   innodb_flush_log_at_trx_commit = 2
+   innodb_log_buffer_size = 2M
+   innodb_log_file_size = 32M
+   innodb_log_files_in_group = 3
+   innodb_max_dirty_pages_pct = 90
+   innodb_lock_wait_timeout = 120
+ 
+   bulk_insert_buffer_size = 8M
+   myisam_sort_buffer_size = 8M
+   myisam_max_sort_file_size = 10G
+   myisam_repair_threads = 1
+ 
+   interactive_timeout = 28800
+   wait_timeout = 28800
+ 
+   [mysqldump]
+   quick
+   max_allowed_packet = 16M
+ 
+   [myisamchk]
+   key_buffer_size = 8M
+   sort_buffer_size = 8M
+   read_buffer = 4M
+   write_buffer = 4M
 
-如何修改root密码？
+####4.7 初始化数据库
 
-use mysql;
-update user set authentication_string=password('新密码') where user='root';
-flush privileges;
+    /usr/local/mysql/bin/mysqld --initialize-insecure --user=mysql --basedir=/usr/local/mysql --datadir=/data/mysql
+
+####4.8.启动数据库
+
+    service mysqld start
+
+####4.9.设置root密码
+
+    /usr/local/mysql/bin/mysql -e "grant all privileges on *.* to root@'127.0.0.1' identified by \"password\" with grant option;"
+    /usr/local/mysql/bin/mysql -e "grant all privileges on *.* to root@'localhost' identified by \"password\" with grant option;"
+
+####4.10.开放防火墙端口
+    firewall-cmd --zone=public --add-port=80/tcp --permanent #开放指定端口  
+    firewall-cmd --zone=public --add-port=3306/tcp --permanent
+    systemctl stop firewalld.service #重启防火墙 
+    systemctl start firewalld.service  
+
+####4.11如何设置远程登录MySQL?
+
+    grant all on yourdb.* to yourUsername@yourHost identified by "yourPassword" with grant option;
+    flush privileges;
+
+####4.12如何修改root密码？
+
+    use mysql;
+    update user set authentication_string=password('新密码') where user='root';
+    flush privileges;
 
