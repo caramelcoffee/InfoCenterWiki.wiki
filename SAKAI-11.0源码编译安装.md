@@ -235,3 +235,5 @@ https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
     update user set authentication_string=password('新密码') where user='root';
     flush privileges;
 
+###5 编译运行
+    mvn clean install sakai:deploy -Dmaven.tomcat.home=/path/to/your/tomcat -Dmaven.test.skip=true
