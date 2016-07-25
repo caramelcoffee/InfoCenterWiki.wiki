@@ -5,7 +5,6 @@ https://github.com/sakaiproject/sakai/tree/11.0
     [root@localhost ~]# rpm -ivh jdk-7u25-linux-i586.rpm
 JDK默认安装在/usr/java中。
 #### 2.2配置环境变量
-修改系统环境变量文件
      vi + /etc/profile
 向文件里面追加以下内容：
     JAVA_HOME=/usr/java/jdk1.7.0_25
