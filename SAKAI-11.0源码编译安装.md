@@ -1,13 +1,14 @@
 ### 0 安装环境
 操作系统：centos 7 
+
 Mysql 源码版本：mysql-5.7.9
-### 1.下载源码
+### 1 下载源码
 https://github.com/sakaiproject/sakai/tree/11.0
-### 2.JDK安装
+### 2 JDK安装
 #### 2.1 rpm方式安装
     [root@localhost ~]# rpm -ivh jdk-7u25-linux-i586.rpm
 JDK默认安装在/usr/java中。
-#### 2.2配置环境变量
+#### 2.2 配置环境变量
      vi + /etc/profile
 向文件里面追加以下内容：
 
@@ -27,9 +28,9 @@ JDK默认安装在/usr/java中。
     [root@admin ~]# echo $PATH
     /usr/local/cmake/bin:/usr/lib64/qt-3.3/bin:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin:/usr/java/jdk1.8.0_77/bin:/usr/java/jdk1.8.0_77/jre/bin:/root/bin
 
-### 3.Tomcat安装配置
+### 3 Tomcat安装配置
 https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
-### 4.Maven安装
+### 4 Maven安装
 4.1 进入下载文件夹，找到下载的文件，运行如下命令解压
 
     tar -xvf  apache-maven-3.3.9-bin.tar.gz
@@ -54,7 +55,7 @@ https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
 
     mvn -v
 
-### 4.Mysql编译安装
+### 4 Mysql编译安装
 ####4.1 安装依赖包
 
     yum -y install gcc gcc-c++ ncurses ncurses-devel cmake
@@ -110,7 +111,7 @@ https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
 
 `chkconfig mysqld on`
 
-####4.6配置mysql的/etc/my.cnf
+####4.6 配置mysql的/etc/my.cnf
 
     [client]
     port = 3306
@@ -208,27 +209,27 @@ https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
 
     /usr/local/mysql/bin/mysqld --initialize-insecure --user=mysql --basedir=/usr/local/mysql --datadir=/data/mysql
 
-####4.8.启动数据库
+####4.8 启动数据库
 
     service mysqld start
 
-####4.9.设置root密码
+####4.9 设置root密码
 
     /usr/local/mysql/bin/mysql -e "grant all privileges on *.* to root@'127.0.0.1' identified by \"password\" with grant option;"
     /usr/local/mysql/bin/mysql -e "grant all privileges on *.* to root@'localhost' identified by \"password\" with grant option;"
 
-####4.10.开放防火墙端口
+####4.10 开放防火墙端口
     firewall-cmd --zone=public --add-port=80/tcp --permanent #开放指定端口  
     firewall-cmd --zone=public --add-port=3306/tcp --permanent
     systemctl stop firewalld.service #重启防火墙 
     systemctl start firewalld.service  
 
-####4.11如何设置远程登录MySQL?
+####4.11 如何设置远程登录MySQL?
 
     grant all on yourdb.* to yourUsername@yourHost identified by "yourPassword" with grant option;
     flush privileges;
 
-####4.12如何修改root密码？
+####4.12 如何修改root密码？
 
     use mysql;
     update user set authentication_string=password('新密码') where user='root';
