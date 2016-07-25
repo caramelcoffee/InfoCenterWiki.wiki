@@ -26,5 +26,29 @@ JDK默认安装在/usr/java中。
 
 ### 3.Tomcat安装配置
 https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
+### 4.Maven安装
+4.1 进入下载文件夹，找到下载的文件，运行如下命令解压
+
+    tar -xvf  apache-maven-3.3.9-bin.tar.gz
+
+解压后的文件夹名为apache-maven-3.3.9
+
+4.2 使用mv命令将apache-maven-3.3.9文件夹拷贝到自己指定的文件夹，比如/usr/local/下
+
+    mv -rf apache-maven-3.0.3 /usr/local/
+
+4.3 配置环境变量，编辑/etc/profile文件，添加如下代码
+
+    MAVEN_HOME=/usr/local/apache-maven-3.3.9
+    export MAVEN_HOME
+    export PATH=${PATH}:${MAVEN_HOME}/bin
+
+4.4 保存文件，并运行如下命令使环境变量生效
+    
+    source /etc/profile
+
+4.5 在控制台输入如下命令，如果能看到Maven相关版本信息，则说明Maven已经安装成功
+
+    mvn -v
 ### 4.Mysql编译安装
 
