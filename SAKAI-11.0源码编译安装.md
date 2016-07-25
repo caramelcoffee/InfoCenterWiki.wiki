@@ -2,6 +2,13 @@
 操作系统：centos 7 
 
 Mysql 源码版本：mysql-5.7.9
+
+JDK版本：1.8
+
+Tomcat版本：apache-tomcat-8.0.33
+
+Maven版本：apache-maven-3.3.9
+
 ### 1 下载源码
 https://github.com/sakaiproject/sakai/tree/11.0
 ### 2 JDK安装
