@@ -1,3 +1,6 @@
+### 0 安装环境
+操作系统：centos 7 
+Mysql 源码版本：mysql-5.7.9
 ### 1.下载源码
 https://github.com/sakaiproject/sakai/tree/11.0
 ### 2.JDK安装
@@ -8,8 +11,8 @@ JDK默认安装在/usr/java中。
      vi + /etc/profile
 向文件里面追加以下内容：
 
-    JAVA_HOME=/usr/java/jdk1.7.0_25
-    JRE_HOME=/usr/java/jdk1.7.0_25/jre
+    JAVA_HOME=/usr/java/jdk1.8.0_77
+    JRE_HOME=/usr/java/jdk1.8.0_77/jre
     PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin
     CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar:$JRE_HOME/lib
     export JAVA_HOME JRE_HOME PATH CLASSPATH
@@ -22,7 +25,7 @@ JDK默认安装在/usr/java中。
 查看系统环境状态
 
     [root@admin ~]# echo $PATH
-    /usr/local/cmake/bin:/usr/lib64/qt-3.3/bin:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin:/usr/java/jdk1.7.0_25/bin:/usr/java/jdk1.7.0_25/jre/bin:/root/bin
+    /usr/local/cmake/bin:/usr/lib64/qt-3.3/bin:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin:/usr/java/jdk1.8.0_77/bin:/usr/java/jdk1.8.0_77/jre/bin:/root/bin
 
 ### 3.Tomcat安装配置
 https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
@@ -35,7 +38,7 @@ https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
 
 4.2 使用mv命令将apache-maven-3.3.9文件夹拷贝到自己指定的文件夹，比如/usr/local/下
 
-    mv -rf apache-maven-3.0.3 /usr/local/
+    mv -rf apache-maven-3.3.9 /usr/local/
 
 4.3 配置环境变量，编辑/etc/profile文件，添加如下代码
 
@@ -50,5 +53,169 @@ https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
 4.5 在控制台输入如下命令，如果能看到Maven相关版本信息，则说明Maven已经安装成功
 
     mvn -v
+
 ### 4.Mysql编译安装
+4.1 安装依赖包
+
+    yum -y install gcc gcc-c++ ncurses ncurses-devel cmake
+
+4.2 下载源码包
+
+    cd /usr/local/source
+    wget http://downloads.sourceforge.net/project/boost/boost/1.59.0/boost_1_59_0.tar.gz
+    wget http://cdn.mysql.com/Downloads/MySQL-5.7/mysql-5.7.9.tar.gz
+
+4.3 生成mysql用户及用户组
+
+    groupadd mysql
+    useradd -r -g mysql mysql
+
+4.4 编译&安装
+`tar xzf boost_1_59_0.tar.gz
+tar xzf mysql-5.7.9.tar.gz
+mkdir -p /data/mysql
+cd mysql-5.7.9
+cmake . -DCMAKE_INSTALL_PREFIX=/usr/local/mysql 
+-DMYSQL_DATADIR=/data/mysql 
+-DDOWNLOAD_BOOST=1
+-DWITH_BOOST=../boost_1_59_0
+-DSYSCONFDIR=/etc 
+-DWITH_INNOBASE_STORAGE_ENGINE=1 
+-DWITH_PARTITION_STORAGE_ENGINE=1 
+-DWITH_FEDERATED_STORAGE_ENGINE=1 
+-DWITH_BLACKHOLE_STORAGE_ENGINE=1 
+-DWITH_MYISAM_STORAGE_ENGINE=1 
+-DENABLED_LOCAL_INFILE=1 
+-DENABLE_DTRACE=0 
+-DDEFAULT_CHARSET=utf8mb4 
+-DDEFAULT_COLLATION=utf8mb4_general_ci 
+-DWITH_EMBEDDED_SERVER=1
+make
+make install
+`
+
+5.启动脚本，设置开机自启动
+cp /usr/local/mysql/support-files/mysql.server /etc/init.d/mysqld
+chmod +x /etc/init.d/mysqld
+chkconfig --add mysqld
+chkconfig mysqld on
+6.配置mysql的/etc/my.cnf
+[client]
+port = 3306
+socket = /tmp/mysql.sock
+default-character-set = utf8mb4
+ 
+[mysqld]
+port = 3306
+socket = /tmp/mysql.sock
+ 
+basedir = /usr/local/mysql
+datadir = /data/mysql
+pid-file = /data/mysql/mysql.pid
+user = mysql
+bind-address = 0.0.0.0
+server-id = 1
+ 
+init-connect = 'SET NAMES utf8mb4'
+character-set-server = utf8mb4
+ 
+#skip-name-resolve
+#skip-networking
+back_log = 300
+ 
+max_connections = 1000
+max_connect_errors = 6000
+open_files_limit = 65535
+table_open_cache = 128
+max_allowed_packet = 4M
+binlog_cache_size = 1M
+max_heap_table_size = 8M
+tmp_table_size = 16M
+ 
+read_buffer_size = 2M
+read_rnd_buffer_size = 8M
+sort_buffer_size = 8M
+join_buffer_size = 8M
+key_buffer_size = 4M
+ 
+thread_cache_size = 8
+ 
+query_cache_type = 1
+query_cache_size = 8M
+query_cache_limit = 2M
+ 
+ft_min_word_len = 4
+ 
+log_bin = mysql-bin
+binlog_format = mixed
+expire_logs_days = 30
+ 
+log_error = /data/mysql/mysql-error.log
+slow_query_log = 1
+long_query_time = 1
+slow_query_log_file = /data/mysql/mysql-slow.log
+ 
+performance_schema = 0
+explicit_defaults_for_timestamp
+ 
+#lower_case_table_names = 1
+ 
+skip-external-locking
+ 
+default_storage_engine = InnoDB
+#default-storage-engine = MyISAM
+innodb_file_per_table = 1
+innodb_open_files = 500
+innodb_buffer_pool_size = 64M
+innodb_write_io_threads = 4
+innodb_read_io_threads = 4
+innodb_thread_concurrency = 0
+innodb_purge_threads = 1
+innodb_flush_log_at_trx_commit = 2
+innodb_log_buffer_size = 2M
+innodb_log_file_size = 32M
+innodb_log_files_in_group = 3
+innodb_max_dirty_pages_pct = 90
+innodb_lock_wait_timeout = 120
+ 
+bulk_insert_buffer_size = 8M
+myisam_sort_buffer_size = 8M
+myisam_max_sort_file_size = 10G
+myisam_repair_threads = 1
+ 
+interactive_timeout = 28800
+wait_timeout = 28800
+ 
+[mysqldump]
+quick
+max_allowed_packet = 16M
+ 
+[myisamchk]
+key_buffer_size = 8M
+sort_buffer_size = 8M
+read_buffer = 4M
+write_buffer = 4M
+7.初始化数据库
+/usr/local/mysql/bin/mysqld --initialize-insecure --user=mysql --basedir=/usr/local/mysql --datadir=/data/mysql
+8.启动数据库
+service mysqld start
+9.设置root密码
+/usr/local/mysql/bin/mysql -e "grant all privileges on *.* to root@'127.0.0.1' identified by \"password\" with grant option;"
+/usr/local/mysql/bin/mysql -e "grant all privileges on *.* to root@'localhost' identified by \"password\" with grant option;"
+10.开放防火墙端口
+firewall-cmd --zone=public --add-port=80/tcp --permanent #开放指定端口  
+firewall-cmd --zone=public --add-port=3306/tcp --permanent
+systemctl stop firewalld.service #重启防火墙 
+systemctl start firewalld.service  
+其他相关操作：
+如何设置远程登录MySQL?
+
+grant all on yourdb.* to yourUsername@yourHost identified by "yourPassword" with grant option;
+flush privileges;
+
+如何修改root密码？
+
+use mysql;
+update user set authentication_string=password('新密码') where user='root';
+flush privileges;
 
