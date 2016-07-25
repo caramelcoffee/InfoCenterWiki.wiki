@@ -71,28 +71,27 @@ https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
     useradd -r -g mysql mysql
 
 4.4 编译&安装
-`tar xzf boost_1_59_0.tar.gz
-tar xzf mysql-5.7.9.tar.gz
-mkdir -p /data/mysql
-cd mysql-5.7.9
-cmake . -DCMAKE_INSTALL_PREFIX=/usr/local/mysql 
--DMYSQL_DATADIR=/data/mysql 
--DDOWNLOAD_BOOST=1
--DWITH_BOOST=../boost_1_59_0
--DSYSCONFDIR=/etc 
--DWITH_INNOBASE_STORAGE_ENGINE=1 
--DWITH_PARTITION_STORAGE_ENGINE=1 
--DWITH_FEDERATED_STORAGE_ENGINE=1 
--DWITH_BLACKHOLE_STORAGE_ENGINE=1 
--DWITH_MYISAM_STORAGE_ENGINE=1 
--DENABLED_LOCAL_INFILE=1 
--DENABLE_DTRACE=0 
--DDEFAULT_CHARSET=utf8mb4 
--DDEFAULT_COLLATION=utf8mb4_general_ci 
--DWITH_EMBEDDED_SERVER=1
-make
-make install
-`
+`tar xzf boost_1_59_0.tar.gz`
+`tar xzf mysql-5.7.9.tar.gz`
+`mkdir -p /data/mysql`
+`cd mysql-5.7.9`
+`cmake . -DCMAKE_INSTALL_PREFIX=/usr/local/mysql `
+`-DMYSQL_DATADIR=/data/mysql `
+`-DDOWNLOAD_BOOST=1`
+`-DWITH_BOOST=../boost_1_59_0`
+`-DSYSCONFDIR=/etc` 
+`-DWITH_INNOBASE_STORAGE_ENGINE=1 `
+`-DWITH_PARTITION_STORAGE_ENGINE=1 `
+`-DWITH_FEDERATED_STORAGE_ENGINE=1 `
+`-DWITH_BLACKHOLE_STORAGE_ENGINE=1 `
+`-DWITH_MYISAM_STORAGE_ENGINE=1 `
+`-DENABLED_LOCAL_INFILE=1 `
+`-DENABLE_DTRACE=0 `
+`-DDEFAULT_CHARSET=utf8mb4 `
+`-DDEFAULT_COLLATION=utf8mb4_general_ci `
+`-DWITH_EMBEDDED_SERVER=1`
+`make`
+`make install`
 
 5.启动脚本，设置开机自启动
 cp /usr/local/mysql/support-files/mysql.server /etc/init.d/mysqld
