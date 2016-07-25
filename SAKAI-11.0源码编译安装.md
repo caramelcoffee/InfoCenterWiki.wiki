@@ -7,6 +7,7 @@ JDK默认安装在/usr/java中。
 #### 2.2配置环境变量
      vi + /etc/profile
 向文件里面追加以下内容：
+
     JAVA_HOME=/usr/java/jdk1.7.0_25
     JRE_HOME=/usr/java/jdk1.7.0_25/jre
     PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin
