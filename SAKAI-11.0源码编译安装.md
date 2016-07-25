@@ -81,7 +81,6 @@ https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
 `cd mysql-5.7.9`
 
 `cmake . -DCMAKE_INSTALL_PREFIX=/usr/local/mysql 
-
 -DMYSQL_DATADIR=/data/mysql 
 -DDOWNLOAD_BOOST=1
 -DWITH_BOOST=../boost_1_59_0
@@ -96,6 +95,7 @@ https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
 -DDEFAULT_CHARSET=utf8mb4 
 -DDEFAULT_COLLATION=utf8mb4_general_ci 
 -DWITH_EMBEDDED_SERVER=1`
+
 `make`
 `make install`
 
