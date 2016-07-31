@@ -13,7 +13,7 @@ Maven版本：apache-maven-3.3.9
 https://github.com/sakaiproject/sakai/tree/11.0
 ### 2 JDK安装
 #### 2.1 rpm方式安装
-    [root@localhost ~]# rpm -ivh jdk-7u25-linux-i586.rpm
+    [root@localhost ~]# rpm -ivh jdk-8u91-linux-i586.rpm
 JDK默认安装在/usr/java中。
 #### 2.2 配置环境变量
      vi + /etc/profile
