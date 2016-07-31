@@ -325,7 +325,7 @@ password@javax.sql.BaseDataSource=********`
 Tomcat 8 Mac/Linux：
 
 `cd apache-tomcat-8.0.33/bin
-export JAVA_OPTS="-server -Xmx1028m -XX:MaxMetaspaceSize=512m -Dorg.apache.jasper.compiler.Parser.STRICT_QUOTE_ESCAPING=false -Djava.awt.headless=true -Dcom.sun.management.jmxremote"`
+sh start.sh && tail -f ../logs/catalina.out`
 
 Tomcat 8 Windows:
 
