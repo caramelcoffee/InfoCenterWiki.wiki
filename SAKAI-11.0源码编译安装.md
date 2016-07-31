@@ -248,4 +248,34 @@ JDK默认安装在/usr/java中。
     mvn clean install sakai:deploy -Dmaven.tomcat.home=/path/to/your/tomcat -Dmaven.test.skip=true
 
 ###6 运行Sakai
-附件:https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
+
+6.1 配置tomcat
+
+(1)增加首页自动跳转页面
+
+在%TOMCAT_HOME%/webapps目录下创建ROOT目录（注意大小写），然后在ROOT目录下创建文件index.html，内容如下：
+`<html>
+<head>
+  <title>Redirecting to /portal</title>
+  <meta http-equiv="Refresh" content="0:URL=/portal">
+</head>
+<body bgcolor="#ffffff" onLoad="javascript:window.location='/portal';">
+  <div style="margin:18px;width:288px;background-color:#cccc99;padding:18px;border:thin solid #666600;text-align:justify">
+  <p style="margin-top:0px">
+    You are being redirected to the Sakai portal. If you are not automatically redirected, use the link below to continue: <br/>
+    <a href="/portal">Take me to the Sakai portal</a>
+  </p>
+</body>
+</html>`
+
+
+(2)增加setenv.bat/setenv.sh来设定Tomcat运行参数
+
+    set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_91
+    set JAVA_OPTS=-server -Xmx1028m -XX:MaxMetaspaceSize=512m -Dorg.apache.jasper.compiler.Parser.STRICT_QUOTE_ESCAPING=false -Djava.awt.headless=true -Dcom.sun.management.jmxremote -Dfile.encoding=utf-8 -Dsun.jnu.encoding=utf-8
+    set CATALINA_HOME=C:\dev_env\dev_tools\apache-tomcat-8.0.33
+
+
+(3)从MySQL官方网站上下载最新的MySQL JDBC库，下载的文件解压缩后可以得到mysql-connector-java-5.1.xx-bin.jar这个文件，将此文件复制到%TOMCAT_HOME%/common/lib目录下
+
+(4)
