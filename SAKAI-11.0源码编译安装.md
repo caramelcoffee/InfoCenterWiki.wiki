@@ -324,9 +324,8 @@ password@javax.sql.BaseDataSource=********`
 
 Tomcat 8 Mac/Linux：
 
-`cd apache-tomcat-8.0.33/bin
-
-sh start.sh && tail -f ../logs/catalina.out`
+    cd apache-tomcat-8.0.33/bin
+    sh start.sh && tail -f ../logs/catalina.out
 
 Tomcat 8 Windows:
 
