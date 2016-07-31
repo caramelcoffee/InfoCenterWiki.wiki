@@ -254,6 +254,7 @@ JDK默认安装在/usr/java中。
 (1)增加首页自动跳转页面
 
 在%TOMCAT_HOME%/webapps目录下创建ROOT目录（注意大小写），然后在ROOT目录下创建文件index.html，内容如下：
+
 `<html>
 <head>
   <title>Redirecting to /portal</title>
@@ -270,7 +271,7 @@ JDK默认安装在/usr/java中。
 
 
 (2)增加setenv.bat/setenv.sh来设定Tomcat运行参数
-
+Tomcat 8 Windows
     set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_91
     set JAVA_OPTS=-server -Xmx1028m -XX:MaxMetaspaceSize=512m -Dorg.apache.jasper.compiler.Parser.STRICT_QUOTE_ESCAPING=false -Djava.awt.headless=true -Dcom.sun.management.jmxremote -Dfile.encoding=utf-8 -Dsun.jnu.encoding=utf-8
     set CATALINA_HOME=C:\dev_env\dev_tools\apache-tomcat-8.0.33
@@ -278,4 +279,31 @@ JDK默认安装在/usr/java中。
 
 (3)从MySQL官方网站上下载最新的MySQL JDBC库，下载的文件解压缩后可以得到mysql-connector-java-5.1.xx-bin.jar这个文件，将此文件复制到%TOMCAT_HOME%/common/lib目录下
 
-(4)
+(4)修改server.xml
+修改%TOMCAT_HOME%/conf/server.xml，增加对于GET方法的UTF-8字符支持
+将
+
+`<Connector port="8080" protocol="HTTP/1.1" 
+           connectionTimeout="20000" 
+           redirectPort="8443" />`
+
+修改为：
+
+`<Connector port="8080" protocol="HTTP/1.1" URIEncoding="UTF-8" 
+           connectionTimeout="20000" 
+           redirectPort="8443" />`
+
+(5)配置sakai.properties
+
+在%TOMCAT_HOME%下创建sakai目录，然后在%TOMCAT_HOME%/sakai目录下创建sakai.properties文件
+在sakai.properties文件中加入以下内容：
+
+`# MySQL settings - make sure to alter as appropriate
+vendor@org.sakaiproject.db.api.SqlService=mysql
+driverClassName@javax.sql.BaseDataSource=com.mysql.jdbc.Driver
+hibernate.dialect=org.hibernate.dialect.MySQLDialect
+url@javax.sql.BaseDataSource=jdbc:mysql://127.0.0.1:3306/sakai?useUnicode=true&characterEncoding=UTF-8
+validationQuery@javax.sql.BaseDataSource=show variables like 'version'
+defaultTransactionIsolationString@javax.sql.BaseDataSource=TRANSACTION_READ_COMMITTED
+username@javax.sql.BaseDataSource=sakai
+password@javax.sql.BaseDataSource=********`
