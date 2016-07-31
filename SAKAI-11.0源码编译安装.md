@@ -270,16 +270,25 @@ JDK默认安装在/usr/java中。
 
 ####6.2 增加setenv.bat/setenv.sh来设定Tomcat运行参数
 
-Tomcat 8 Windows
+Tomcat 8 Mac/Linux：
+
+    export JAVA_OPTS="-server -Xmx1028m -XX:MaxMetaspaceSize=512m -Dorg.apache.jasper.compiler.Parser.STRICT_QUOTE_ESCAPING=false -Djava.awt.headless=true -Dcom.sun.management.jmxremote"
+
+
+Tomcat 8 Windows：
 
     set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_91
     set JAVA_OPTS=-server -Xmx1028m -XX:MaxMetaspaceSize=512m -Dorg.apache.jasper.compiler.Parser.STRICT_QUOTE_ESCAPING=false -Djava.awt.headless=true -Dcom.sun.management.jmxremote -Dfile.encoding=utf-8 -Dsun.jnu.encoding=utf-8
     set CATALINA_HOME=C:\dev_env\dev_tools\apache-tomcat-8.0.33
 
 
-####6.3 从MySQL官方网站上下载最新的MySQL JDBC库，下载的文件解压缩后可以得到mysql-connector-java-5.1.xx-bin.jar这个文件，将此文件复制到%TOMCAT_HOME%/common/lib目录下
+####6.3 配置mysql驱动
 
-http://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-java-5.1.39.tar.gz
+从MySQL官方网站上下载最新的MySQL JDBC库，下载的文件解压缩后可以得到mysql-connector-java-5.1.xx-bin.jar这个文件，将此文件复制到%TOMCAT_HOME%/common/lib目录下，编辑conf/catalina.properties下的common.loader=，在末尾添加
+
+    ,"${catalina.base}/common/classes/","${catalina.base}/common/lib/*.jar"
+
+下载地址：http://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-java-5.1.39.tar.gz
 
 ####6.4 修改server.xml
 修改%TOMCAT_HOME%/conf/server.xml，增加对于GET方法的UTF-8字符支持
@@ -313,8 +322,27 @@ password@javax.sql.BaseDataSource=********`
 
 ####6.6 运行sakai
 
-Windows:
+Tomcat 8 Mac/Linux：
+
+`cd apache-tomcat-8.0.33/bin
+export JAVA_OPTS="-server -Xmx1028m -XX:MaxMetaspaceSize=512m -Dorg.apache.jasper.compiler.Parser.STRICT_QUOTE_ESCAPING=false -Djava.awt.headless=true -Dcom.sun.management.jmxremote"`
+
+Tomcat 8 Windows:
 
 在%TOMCAT_HOME%/bin目录下，运行
 
     startup.bat
+
+注：apache-tomcat-8.0.36运行sakai11,会扫描%TOMCAT_HOME%/lib下不存在的jar包
+
+
+![](http://pan.baidu.com/s/1nuCAFtn)
+
+解决方案：
+
+跳过test的jar包
+
+    tomcat.util.scan.StandardJarScanFilter.jarsToSkip=*.jar
+
+
+参考资料：https://confluence.sakaiproject.org/pages/viewpage.action?pageId=75667828
