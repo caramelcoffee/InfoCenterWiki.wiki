@@ -249,7 +249,7 @@ JDK默认安装在/usr/java中。
 
 ###6 配置/运行Sakai
 
-6.1 增加首页自动跳转页面
+####6.1 增加首页自动跳转页面
 
 在%TOMCAT_HOME%/webapps目录下创建ROOT目录（注意大小写），然后在ROOT目录下创建文件index.html，内容如下：
 
@@ -268,7 +268,7 @@ JDK默认安装在/usr/java中。
 </html>`
 
 
-6.2 增加setenv.bat/setenv.sh来设定Tomcat运行参数
+####6.2 增加setenv.bat/setenv.sh来设定Tomcat运行参数
 
 Tomcat 8 Windows
 
@@ -277,11 +277,11 @@ Tomcat 8 Windows
     set CATALINA_HOME=C:\dev_env\dev_tools\apache-tomcat-8.0.33
 
 
-6.3 从MySQL官方网站上下载最新的MySQL JDBC库，下载的文件解压缩后可以得到mysql-connector-java-5.1.xx-bin.jar这个文件，将此文件复制到%TOMCAT_HOME%/common/lib目录下
+####6.3 从MySQL官方网站上下载最新的MySQL JDBC库，下载的文件解压缩后可以得到mysql-connector-java-5.1.xx-bin.jar这个文件，将此文件复制到%TOMCAT_HOME%/common/lib目录下
 
 http://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-java-5.1.39.tar.gz
 
-6.4 修改server.xml
+####6.4 修改server.xml
 修改%TOMCAT_HOME%/conf/server.xml，增加对于GET方法的UTF-8字符支持
 
 将
@@ -296,7 +296,7 @@ http://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-java-5.1.39.tar.g
            connectionTimeout="20000" 
            redirectPort="8443" />`
 
-6.5 配置sakai.properties
+####6.5 配置sakai.properties
 
 在%TOMCAT_HOME%下创建sakai目录，然后在%TOMCAT_HOME%/sakai目录下创建sakai.properties文件
 在sakai.properties文件中加入以下内容：
@@ -311,7 +311,7 @@ defaultTransactionIsolationString@javax.sql.BaseDataSource=TRANSACTION_READ_COMM
 username@javax.sql.BaseDataSource=sakai
 password@javax.sql.BaseDataSource=********`
 
-6.6 运行sakai
+####6.6 运行sakai
 
 Windows:
 
