@@ -279,6 +279,8 @@ Tomcat 8 Windows
 
 6.3 从MySQL官方网站上下载最新的MySQL JDBC库，下载的文件解压缩后可以得到mysql-connector-java-5.1.xx-bin.jar这个文件，将此文件复制到%TOMCAT_HOME%/common/lib目录下
 
+http://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-java-5.1.39.tar.gz
+
 6.4 修改server.xml
 修改%TOMCAT_HOME%/conf/server.xml，增加对于GET方法的UTF-8字符支持
 
