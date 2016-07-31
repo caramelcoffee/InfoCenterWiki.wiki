@@ -271,7 +271,9 @@ JDK默认安装在/usr/java中。
 
 
 (2)增加setenv.bat/setenv.sh来设定Tomcat运行参数
+
 Tomcat 8 Windows
+
     set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_91
     set JAVA_OPTS=-server -Xmx1028m -XX:MaxMetaspaceSize=512m -Dorg.apache.jasper.compiler.Parser.STRICT_QUOTE_ESCAPING=false -Djava.awt.headless=true -Dcom.sun.management.jmxremote -Dfile.encoding=utf-8 -Dsun.jnu.encoding=utf-8
     set CATALINA_HOME=C:\dev_env\dev_tools\apache-tomcat-8.0.33
