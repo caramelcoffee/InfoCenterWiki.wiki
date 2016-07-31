@@ -36,8 +36,9 @@ JDK默认安装在/usr/java中。
     /usr/local/cmake/bin:/usr/lib64/qt-3.3/bin:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin:/usr/java/jdk1.8.0_77/bin:/usr/java/jdk1.8.0_77/jre/bin:/root/bin
 
 ### 3 Tomcat安装配置
-cd /usr/local
-tar xzvf apache-tomcat-8.0.33.tar.gz
+    
+    cd /usr/local
+    tar xzvf apache-tomcat-8.0.33.tar.gz
 ### 4 Maven安装
 4.1 进入下载文件夹，找到下载的文件，运行如下命令解压
 
